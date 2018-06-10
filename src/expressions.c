@@ -412,6 +412,7 @@ rd_value (const char **p, int *valid, int level, int *check, int print_errors)
     case '@':
       return not ^ (sign * rd_otherbasenumber (p, valid, print_errors));
     case '?':
+      ++*p;
       rd_label (p, &exist, NULL, level, 0);
       return not ^ (sign * exist);
     case '&':
