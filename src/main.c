@@ -12,6 +12,10 @@
 #include "stringstore.h"
 #include "gettext.h"
 
+#ifdef HAVE_LOCALE_H
+# include <locale.h>
+#endif
+
 /* number of infiles in array */
 int infilecount;
 extern int use_force;
