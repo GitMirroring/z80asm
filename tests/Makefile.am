@@ -18,21 +18,27 @@
 
 # The output of the assembler can be parsed by vim or emacs.
 
-all: patch9377
+all: pass patch9377 bug26772
 
 pass: pass.asm pass.correct-err pass.correct-bin ../src/z80asm Makefile
-	../src/z80asm -I ../headers $< -o $@.bin 2> $@.err
+	../src/z80asm -I ../headers $< -o $@.bin 2> $@.actual-err
 	diff $@.correct-bin $@.bin
-	diff $@.correct-err $@.err
-	rm $@.bin $@.err
+	diff $@.correct-err $@.actual-err
+	rm $@.bin $@.actual-err
 
 patch9377: patch9377.asm patch9377.correct-err patch9377.correct-bin ../src/z80asm Makefile
-	../src/z80asm -I ../headers $< -o $@.bin 2> $@.err
+	../src/z80asm -I ../headers $< -o $@.bin 2> $@.actual-err
 	diff $@.correct-bin $@.bin
-	diff $@.correct-err $@.err
-	rm $@.bin $@.err
+	diff $@.correct-err $@.actual-err
+	rm $@.bin $@.actual-err
+
+bug26772: bug26772.asm bug26772.correct-err bug26772.correct-bin ../src/z80asm Makefile
+	../src/z80asm -I ../headers $< -o $@.bin 2> $@.actual-err
+	diff $@.correct-bin $@.bin
+	diff $@.correct-err $@.actual-err
+	rm $@.bin $@.actual-err
 
 clean:
-	rm -f *-actual.err *.bin
+	rm -f *.actual-err *.bin
 
-.PHONY: clean all pass
+.PHONY: clean all pass patch9377

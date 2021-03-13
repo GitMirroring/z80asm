@@ -68,50 +68,51 @@ data:
 	db 0xff, "What does \"quote\" mean?"
 
 test_rd_r_rr:
-	inc iy
-	inc ix
-	inc sp
-	inc hl
-	inc de
-	inc bc
+	inc iy      ; fd 23
+	inc ix      ; dd 23
+	inc sp      ; 33
+	inc hl      ; 23
+	inc de      ; 13
+	inc bc      ; 03
 
-	inc b
-	inc c
-	inc d
-	inc e
-	inc h
-	inc l
+	inc b       ; 04
+	inc c       ; 0c
+	inc d       ; 14
+	inc e       ; 1c
+	inc h       ; 24
+	inc l       ; 2c
 
-	inc (hl)
-	inc a
-	inc (ix+3)
-	inc (iy+3)
+	inc (hl)    ; 34
+	inc a       ; 3c
+	inc (ix+3)  ; dd 34 03
+	inc (iy+3)  ; fd 34 03
 
-	inc ixl
-	inc ixh
-	inc iyl
-	inc iyh
+	inc ixl ; dd 2c
+	inc ixh ; dd 24
+	inc iyl ; fd 2c
+	inc iyh ; fd 24
 
-	dec iy
-	dec ix
-	dec sp
-	dec hl
-	dec de
-	dec bc
+	dec iy      ; fd 2b
+	dec ix      ; dd 2b
+	dec sp      ; 3b
+	dec hl      ; 2b
+	dec de      ; 1b
+	dec bc      ; 0b
 
-	dec b
-	dec c
-	dec d
-	dec e
-	dec h
-	dec l
+	dec b       ; 05
+	dec c       ; 0d
+	dec d       ; 15
+	dec e       ; 1d
+	dec h       ; 25
+	dec l       ; 2d
 
-	dec (hl)
-	dec a
-	dec (ix+3)
-	dec (iy+3)
+	dec (hl)    ; 35
+	dec a       ; 3d
 
-	dec ixl
-	dec ixh
-	dec iyl
-	dec iyh
+	dec (ix+3)  ; dd 35 03
+	dec (iy+3)  ; fd 35 03
+
+	dec ixl     ; dd 2d
+	dec ixh     ; dd 25
+	dec iyl     ; fd 2d
+	dec iyh     ; fd 25
