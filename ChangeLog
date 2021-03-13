@@ -1,6 +1,35 @@
+2021-03-13  Tomaz Solc <tomaz.solc@tablix.org>
+    * patch #9377:
+          Add support for inc ixl, ... undoc instructions
+
+          This change adds support for the following undocumented instructions:
+
+          inc ixl ; dd 2c
+          inc ixh ; dd 24
+          inc iyl ; fd 2c
+          inc iyh ; fd 24
+          dec ixl ; dd 2d
+          dec ixh ; dd 25
+          dec iyl ; fd 2d
+          dec iyh ; fd 25
+
+          See http://www.z80.info/z80undoc.htm
+
+2021-03-13  Peter Kollner <peter@asgalon.net>
+    * moved bug26772 into separate file for now because of issue with macro arg/label
+    * added test case for patch9377
+
+2018-08-28  John Critchley <john.z80asm@critchley.biz>
+
+    * added include of locale.h as setlocale was not being prototyped. Strangely only showed with gcc -O0; is this a gcc bug?
+
+2018-06-10  John Critchley <john.z80asm@critchley.biz>
+
+    * fixed label defined test (unary ? operator)
+
 2016-05-09  Peter Kollner <peter@asgalon.net>
 
-	* Fixed detectiuon of nested macros
+	* Fixed detection of nested macros
 
 2016-05-05  Peter Kollner <peter@asgalon.net>
 
