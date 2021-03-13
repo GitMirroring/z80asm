@@ -18,7 +18,7 @@
 
 # The output of the assembler can be parsed by vim or emacs.
 
-all: pass patch9377 bug26772
+all: pass patch9377 bug26772 bug47653
 
 pass: pass.asm pass.correct-err pass.correct-bin ../src/z80asm Makefile
 	../src/z80asm -I ../headers $< -o $@.bin 2> $@.actual-err
@@ -33,6 +33,12 @@ patch9377: patch9377.asm patch9377.correct-err patch9377.correct-bin ../src/z80a
 	rm $@.bin $@.actual-err
 
 bug26772: bug26772.asm bug26772.correct-err bug26772.correct-bin ../src/z80asm Makefile
+	../src/z80asm -I ../headers $< -o $@.bin 2> $@.actual-err
+	diff $@.correct-bin $@.bin
+	diff $@.correct-err $@.actual-err
+	rm $@.bin $@.actual-err
+
+bug47653: bug47653.asm bug47653.correct-err bug47653.correct-bin ../src/z80asm Makefile
 	../src/z80asm -I ../headers $< -o $@.bin 2> $@.actual-err
 	diff $@.correct-bin $@.bin
 	diff $@.correct-err $@.actual-err

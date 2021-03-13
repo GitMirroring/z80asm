@@ -1,3 +1,29 @@
+2021-03-13  Paul Flo Williams <hisdeedsaredust>
+
+    * bug #47653:
+
+        I've just attached ix-iy-displacement.patch, which will now produce an error for missing displacements for all instructions which use rd_r() and rd_r_(), i.e.:
+
+        adc, and, bit, cp, dec, inc, or, res, rl, rlc, rr, rrc, sbc, set, sla, sra, srl, sub and xor.
+
+        This works for the cases where the displacement is entirely missing, e.g.:
+
+            cp (ix)
+
+        If the displacement is present but nonsense, that will be picked up slightly later during opcode generation when the reference is resolved.
+
+        This is also not a complete fix for this bug, as
+
+            ld (ix),0
+
+        can still dump core, depending on whether or not a valid displacement is present in a previous instruction. (Something uninitialised here, and on my list to deal with.)
+
+    * Peter Kollner <peter@asgalon.net>
+
+        merged conflicts with patch #9377
+
+    * TODO: fix "unrelated unable to resolve reference" errors
+
 2021-03-13  Tomaz Solc <tomaz.solc@tablix.org>
     * patch #9377:
           Add support for inc ixl, ... undoc instructions

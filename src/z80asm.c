@@ -863,6 +863,11 @@ rd_r (const char **p)
     return i;
   indexed = 0xDD + 0x20 * (i - 9);
   indexjmp = nn;
+  if (!indexjmp)
+    {
+      printerr (1, "Missing displacement for index register\n");
+      return 0;
+    }
   return 7;
 }
 
@@ -878,6 +883,11 @@ rd_r_ (const char **p)
   if (i < 9)
     return i;
   indexed = 0xDD + 0x20 * (i - 9);
+  if (!indexjmp)
+    {
+      printerr (1, "Missing displacement for index register\n");
+      return 0;
+    }
   return 7;
 }
 
@@ -907,26 +917,38 @@ rd_r_rr (const char **p)
 {
   int i;
   const char *list[] = {
-    "iy", "ix", "sp", "hl", "de", "bc", "", "b", "c", "d", "e", "h",
+    "ix", "iy", "sp", "hl", "de", "bc", "", "b", "c", "d", "e", "h",
     "l", "( hl )", "a", "( ix +)", "( iy +)",
     "ixl", "ixh", "iyl", "iyh", NULL
   };
   i = indx (p, list, 1, &indexjmp);
   if (!i)
     return 0;
-  if (i < 16 && i > 2)
-    return 7 - i;
-  if (i > 15 && i < 18)
+  if (i < 3) /* ix and iy map to hl */
     {
+      indexed = 0xDD + (i - 1) * 0x20;
+      return 3;
+    }
+  else if (i < 16) /* all normal single and double registers */
+    {
+      return 7 - i;
+    }
+  else if (i > 15 && i < 18)
+    {
+      /* (ix+) and (iy+) map to (hl) */
       indexed = 0xDD + (i - 16) * 0x20;
+      if (!indexjmp)
+        {
+          printerr (1, "Missing displacement for index register\n");
+          return 0;
+        }
       return -7;
     }
-  if (i > 17)
+  else if (i > 17)
     {
       indexed = 0xDD + ((i - 18) / 2) * 0x20;
       return -6 + ((i - 18) % 2);
     }
-
   indexed = 0xDD + (2 - i) * 0x20;
   return 3;
 }
