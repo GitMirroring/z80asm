@@ -908,18 +908,25 @@ rd_r_rr (const char **p)
   int i;
   const char *list[] = {
     "iy", "ix", "sp", "hl", "de", "bc", "", "b", "c", "d", "e", "h",
-    "l", "( hl )", "a", "( ix +)", "( iy +)", NULL
+    "l", "( hl )", "a", "( ix +)", "( iy +)",
+    "ixl", "ixh", "iyl", "iyh", NULL
   };
   i = indx (p, list, 1, &indexjmp);
   if (!i)
     return 0;
   if (i < 16 && i > 2)
     return 7 - i;
-  if (i > 15)
+  if (i > 15 && i < 18)
     {
       indexed = 0xDD + (i - 16) * 0x20;
       return -7;
     }
+  if (i > 17)
+    {
+      indexed = 0xDD + ((i - 18) / 2) * 0x20;
+      return -6 + ((i - 18) % 2);
+    }
+
   indexed = 0xDD + (2 - i) * 0x20;
   return 3;
 }

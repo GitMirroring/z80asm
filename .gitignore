@@ -29,3 +29,6 @@ include/stamp-h1
 config.*
 po/Makefile.in.in
 po/Makevars.template
+.idea
+/tests/*.err
+/tests/*.bin

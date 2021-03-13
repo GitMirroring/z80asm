@@ -67,11 +67,51 @@ data:
 	db 0x01, 0x02, ' T\'is a test...'
 	db 0xff, "What does \"quote\" mean?"
 
-;;; These bugs are fixed and should assemble correctly now
-bug26772:	
-x:	macro arg
-	db arg
-	endm
+test_rd_r_rr:
+	inc iy
+	inc ix
+	inc sp
+	inc hl
+	inc de
+	inc bc
 
-	org 0x8000
-	x 'mld ' 		; macro should handle string arg correctly
+	inc b
+	inc c
+	inc d
+	inc e
+	inc h
+	inc l
+
+	inc (hl)
+	inc a
+	inc (ix+3)
+	inc (iy+3)
+
+	inc ixl
+	inc ixh
+	inc iyl
+	inc iyh
+
+	dec iy
+	dec ix
+	dec sp
+	dec hl
+	dec de
+	dec bc
+
+	dec b
+	dec c
+	dec d
+	dec e
+	dec h
+	dec l
+
+	dec (hl)
+	dec a
+	dec (ix+3)
+	dec (iy+3)
+
+	dec ixl
+	dec ixh
+	dec iyl
+	dec iyh
