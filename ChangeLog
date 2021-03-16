@@ -1,3 +1,9 @@
+2021-03-16  Paul Flo Williams <hisdeedsaredust>
+
+    * bugs 55596, 51332:
+	 	ixh, ixl support. Corrected both the swapping of ixh & ixl opcodes and added support for ld a,ixh/ixl, which previously
+		produced an unresolved symbol error.
+
 2021-03-13  Paul Flo Williams <hisdeedsaredust>
 
     * bug #47653:

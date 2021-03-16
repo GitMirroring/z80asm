@@ -779,7 +779,7 @@ rd_r_add (const char **p)
 #define addHL 	15
   int i;
   const char *list[] = {
-    "ixl", "ixh", "iyl", "iyh", "b", "c", "d", "e", "h", "l",
+    "ixh", "ixl", "iyh", "iyl", "b", "c", "d", "e", "h", "l",
     "( hl )", "a", "( ix +)", "( iy +)", "hl", "ix", "iy", "*", NULL
   };
   const char *nn;
@@ -842,7 +842,7 @@ rd_r (const char **p)
 {
   int i;
   const char *list[] = {
-    "ixl", "ixh", "iyl", "iyh", "b", "c", "d", "e", "h", "l", "( hl )",
+    "ixh", "ixl", "iyh", "iyl", "b", "c", "d", "e", "h", "l", "( hl )",
     "a", "( ix +)", "( iy +)", "*", NULL
   };
   const char *nn;
@@ -1027,26 +1027,33 @@ rd_lda (const char **p)
 #define A_NN 11
   int i;
   const char *list[] = {
-    "( sp )", "( iy +)", "( de )", "( bc )", "( ix +)", "b", "c", "d", "e", "h",
-    "l", "( hl )", "a", "i", "r", "(*)", "*", NULL
+    "( ix + )", "( iy +)", "( de )", "( bc )", "", "b", "c", "d", "e", "h",
+    "l", "( hl )", "a", "i", "r", "(*)", "ixh", "ixl", "iyh", "iyl", "*", NULL
   };
   const char *nn;
+  /*const char *prep = *p;*/
   i = indx (p, list, 0, &nn);
-  if (i == 2 || i == 5)
+  /*printf("indx of '%-10s' is %3d", prep, i);*/
+  if (i < 3) /* (iy+n), (ix+n) */
     {
-      indexed = (i == 2) ? 0xFD : 0xDD;
+      indexed = 0xDD + 0x20 * (i - 1);
       indexjmp = nn;
       return 7;
     }
-  if (i == 17)
+  else if (i == 16) /* ld a,(nn) */
+    {
+      readword = nn;
+    }
+  else if (i >= 17 && i < 21) /* ixh, ixl, iyh, iyl */
+    {
+      indexed = 0xDD + 0x20 * ((i - 17) / 2);
+      return 5 + ((i - 17) & 1);
+    }
+  else if (i == 21)
     {
       readbyte = nn;
       writebyte = 1;
       return 7;
-    }
-  if (i == 16)
-    {
-      readword = nn;
     }
   return i - 5;
 }
@@ -1953,26 +1960,23 @@ assemble (void)
 		  write_word ();
 		  break;
 		case ldA:
-		  if (!(r = rd_lda (&ptr)))
+		  r = rd_lda (&ptr);
+		  if (!r)
 		    break;
-		  if (r == A_NN)
+		  else if (r == A_NN)
 		    {
 		      wrtb (0x3A);
 		      write_word ();
-		      break;
 		    }
-		  if (r == A_I || r == A_R)
+		  else if (r == A_I || r == A_R)
 		    {
 		      wrtb (0xED);
 		      wrtb (0x57 + 8 * (r == A_R));
-		      break;
 		    }
-		  if (r < 0)
-		    {
-		      wrtb (0x0A - 0x10 * ++r);
-		      break;
-		    }
-		  wrtb (0x78 + --r);
+		  else if (r < 0)
+		    wrtb (0x0A - 0x10 * ++r);
+		  else
+		    wrtb (0x78 + --r);
 		  break;
 		case ldB:
 		case ldC:
